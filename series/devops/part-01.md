@@ -50,7 +50,7 @@ Save this for your next pull request. Follow @rankcore.ai for more learning, eve
 Title: Git Workflow for Teams in 8 Steps (DevOps Crash Course Part 1) #shorts
 Description: DevOps Crash Course for Developers, Part 1. The Git workflow real teams use: start from a fresh main, one short-lived branch per task, git add -p instead of git add dot, small commits with clear messages, git push -u once, pull requests with a protected main branch, and git rebase origin/main to stay in sync. Plus two mistakes: plain --force after a rebase (use --force-with-lease) and git branch -d refusing after a squash merge (confirm the PR merged, then use -D). Follow RankCore AI for more learning, every single day.
 Tags: devops, git, github, git workflow, git rebase, force with lease, pull request, branch protection, git for beginners, devops crash course, software engineering, programming, rankcore ai
-Settings: Shorts, category Education, not made for kids, no altered or synthetic content disclosure needed for a real narration (AI voice: disclose per channel policy), English.
+Settings: Shorts, category Education, not made for kids, English. Voiceover is AI (Kokoro): set the altered or synthetic content toggle per channel policy.
 
 ## TikTok caption
 DevOps Crash Course Part 1: the Git workflow real teams use, 8 steps + 2 mistakes that break things for everyone. Save it for your next PR. Follow for more learning, every single day. #devops #git #github #coding #learnontiktok
