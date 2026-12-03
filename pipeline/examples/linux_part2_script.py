@@ -1,0 +1,13 @@
+P=["Linux Commands Crash Course for Developers, part two. Ten commands you'll use every week, and the one detail about each that trips people up.",
+"One. ping.|ping. Is the server even reachable? On Linux, ping runs forever until you stop it. So add -c~4,|dash_c_four, to send four packets and quit.",
+"Two. ip~a.|i_p_a. It shows your network interfaces and IP|i_p addresses. It replaced the old ifconfig,|i_f_config, which isn't even installed on many new servers.",
+"Three. dig.|dig. It asks DNS|d_n_s where a domain points. Add +short,|plus_short, and you get just the IP|i_p address. If the website is down but the server is fine, check DNS|d_n_s first.",
+"Four. wget.|w_get. It downloads a file straight to the server. Add -c,|dash_c, to resume a download that got cut off.",
+"Five. apt.|apt. Here's the mix-up. apt~update|apt_update only refreshes the list of packages. apt~upgrade|apt_upgrade is what actually installs the updates. Run update first, then upgrade.",
+"Six. dpkg~-l.|d_p_k_g_dash_l. It lists every installed package. Pipe it into grep to find one, like nginx.|engine_x. On Red Hat systems, use rpm~-qa|r_p_m_dash_q_a instead.",
+"Seven. sudo.|sudo. It runs one command as root. Pro tip, sudo~!!|sudo_bang_bang reruns your last command with sudo, when you forgot it.",
+"Eight. uname~-a.|u_name_dash_a. It shows the kernel version and system architecture. Use -r|dash_r for just the kernel version.",
+"Nine. free~-h.|free_dash_h. It shows memory in human-readable sizes. And don't panic if free looks tiny. Linux uses spare memory for cache. Look at the available column instead.",
+"Ten. crontab~-e.|crontab_dash_e. It schedules jobs to run automatically. But careful. -r|dash_r is right next to E|e on your keyboard, and crontab~-r|crontab_dash_r deletes all your jobs, with no warning. And always use full paths in cron.",
+"That's part two. Save this, and you'll never forget these ten.",
+"Follow us for more learning, every single day."]
