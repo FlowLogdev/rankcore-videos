@@ -1,0 +1,10 @@
+P=["Python Crash Course for Developers, part one. Variables and types. Four basic types, and three traps that catch every beginner.",
+"A variable is just a name that points to a value. No let, no var, no type declaration. name~=~\"Ana\",|name_equals_Ana, and you're done. Names are case sensitive, and Python uses snake case, like is_admin.|is_admin.",
+"The four basic types. int|int is a whole number, like 29.|twenty-nine. float|float is a decimal, like 19.99.|nineteen_point_nine_nine. str|s_t_r is text, inside quotes. And bool|bool is True|true or False,|false, with a capital T|t and F.|f.",
+"Python checks types at runtime. type(age)|type_of_age prints class int. Now reassign age~=~\"29\"|age_equals_twenty-nine in quotes, and Python doesn't complain. It's a string now. That's dynamic typing. Flexible, but it's how bugs sneak in.",
+"Trap one. input()|input and files always give you strings. So \"5\"~+~\"5\"|string_five_plus_string_five is 55,|fifty-five, not ten. Convert first. int(\"5\")~+~5|int_of_five_plus_five is 10.|ten.",
+"Trap two. Division. 7~/~2|seven_slash_two is 3.5,|three_point_five, because a single slash always returns a float. Need a whole number? Use double slash. 7~//~2|seven_double_slash_two is 3.|three.",
+"Trap three. 0.1~+~0.2|zero_point_one_plus_zero_point_two is not exactly 0.3.|zero_point_three. Floats are stored in binary, so you get 0.30000000000000004.|zero_point_three,_plus_a_tiny_error. Use round()|round for display, and the Decimal|decimal module for money.",
+"And None|none means no value at all. Check it with is~None,|is_none, not double equals.",
+"That's part one. Run every line yourself, then save this. Next part, strings.",
+"Follow us for more learning, every single day."]
