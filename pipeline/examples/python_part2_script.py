@@ -1,0 +1,10 @@
+P=["Python Crash Course for Developers, part two. Strings. How to build them, slice them, clean them, and the one rule that confuses everyone.",
+"Build text with an f-string. Put an f right before the quotes, then drop any variable or expression inside curly braces. So f\"Hi~{name}\"|this prints Hi~Ana.|hi_Ana. Forget the f, and Python prints the braces literally.",
+"Every character has a position, called an index, and it starts at zero. lang[0]|lang_zero is P.|p. Negative indexes count from the end, so lang[-1]|lang_minus_one is n.|n. len(lang)|len_of_lang is 6.|six. Ask for lang[6]|lang_six and you get an IndexError.|index_error.",
+"Slicing grabs a piece. lang[0:3]|lang_zero_to_three gives Pyt.|p_y_t. The start is included, the end is not. Leave a side empty to go to the edge, and lang[::-1]|lang_colon_colon_minus_one reverses the whole string.",
+"Now the rule that confuses everyone. Strings are immutable. lang[0]~=~\"J\"|lang_zero_equals_j throws a TypeError.|type_error. And lang.upper()|lang_dot_upper does not change lang. It returns a new string. So assign it. lang~=~lang.upper().|lang_equals_lang_dot_upper.",
+"Cleaning user input. strip()|strip removes spaces and newlines from both ends. lower()|lower makes it lowercase, and replace()|replace swaps text. Chain them. email.strip().lower()|email_dot_strip_dot_lower turns messy input into ana@mail.com.|ana_at_mail_dot_com.",
+"split()|split breaks a string into a list. \"a,b,c\".split(\",\")|a_b_c,_split_on_comma, gives three items. join()|join goes the other way, and it's called on the separator, not the list. \"-\".join(parts)|dash_dot_join_parts gives a-b-c.|a_b_c.",
+"To check if text contains something, use the in|in keyword. \"@\"~in~clean|at_sign_in_clean is True.|true. It's case sensitive, so \"ANA\"~in~clean|capital_ana_in_clean is False.|false.",
+"That's part two. Run every line yourself, then save this. Next part, lists.",
+"Follow us for more learning, every single day."]
