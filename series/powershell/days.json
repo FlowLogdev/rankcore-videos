@@ -1,0 +1,144 @@
+{
+  "series": "Learn PowerShell for IT Administrators in 15 Days",
+  "voice": "am_michael",
+  "speed": 0.97,
+  "note": "Course content + progress for the daily PowerShell reel task. Reconstructed 2026-12-29 after a workspace reset wiped the original /home/claude/pscourse/days.json (this was the series' first scheduled run, so progress_next_day was 1). A durable copy lives in the repo at series/powershell/days.json.",
+  "progress_next_day": 2,
+  "days": [
+    {
+      "day": 1,
+      "title": "Find any command (verb-noun)",
+      "idea": "Every PowerShell command is a Verb-Noun pair (Get-Service, Restart-Service). Once you know the pattern you can discover commands you have never seen with Get-Command, and learn to use them with Get-Help -Examples.",
+      "cmd": "Get-Command -Noun Service",
+      "out": "CommandType  Name                Version\n-----------  ----                -------\nCmdlet       Get-Service         7.0.0.0\nCmdlet       Restart-Service     7.0.0.0\nCmdlet       Start-Service       7.0.0.0\nCmdlet       Stop-Service        7.0.0.0",
+      "tips": "Run Update-Help once so Get-Help -Examples actually has content. Verbs are standardized (Get, Set, Start, Stop, New, Remove) so commands are guessable.",
+      "cmdlet": "Get-Command"
+    },
+    {
+      "day": 2,
+      "title": "The pipeline passes objects",
+      "idea": "Unlike bash, PowerShell pipes real objects, not text. That means you can filter and select by property name instead of parsing strings.",
+      "cmd": "Get-Process | Select-Object Name, CPU, Id",
+      "out": "Name            CPU    Id\n----            ---    --\nchrome        182.5  4821\npwsh            3.1  9120\nsvchost         0.6   812",
+      "tips": "Pipe into Get-Member to see every property and method of whatever is flowing through the pipe.",
+      "cmdlet": "Select-Object"
+    },
+    {
+      "day": 3,
+      "title": "Filter with Where-Object",
+      "idea": "Where-Object keeps only the objects that match a condition, using comparison operators like -eq, -gt, -like.",
+      "cmd": "Get-Service | Where-Object Status -eq 'Running'",
+      "out": "Status   Name        DisplayName\n------   ----        -----------\nRunning  Dnscache    DNS Client\nRunning  Spooler     Print Spooler\nRunning  W32Time     Windows Time",
+      "tips": "Operators are -eq -ne -gt -lt -like -match, never == or >. -like uses wildcards (*), -match uses regex.",
+      "cmdlet": "Where-Object"
+    },
+    {
+      "day": 4,
+      "title": "Sort and Select the top N",
+      "idea": "Sort-Object orders objects by any property; Select-Object -First grabs the top rows. Together they answer 'what are my worst offenders?'",
+      "cmd": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 5",
+      "out": "CPU(s)   Id   ProcessName\n------   --   -----------\n 812.4  4821  chrome\n 254.1  5190  Teams\n 102.7  9120  pwsh",
+      "tips": "Sort-Object defaults to ascending, so add -Descending for the biggest first. Chain Sort then Select, not the other way around.",
+      "cmdlet": "Sort-Object"
+    },
+    {
+      "day": 5,
+      "title": "Manage Windows services",
+      "idea": "Start, stop, and restart services from the console instead of services.msc, in one line, even for a service that is stuck.",
+      "cmd": "Restart-Service -Name Spooler -Force",
+      "out": "WARNING: Waiting for service 'Print Spooler (Spooler)' to stop...\nWARNING: Waiting for service 'Print Spooler (Spooler)' to start...",
+      "tips": "Use -Force for services with dependents. Get-Service shows Status before you touch anything.",
+      "cmdlet": "Restart-Service"
+    },
+    {
+      "day": 6,
+      "title": "Find and kill a runaway process",
+      "idea": "Get-Process locates a misbehaving app by name; Stop-Process ends it without reaching for Task Manager.",
+      "cmd": "Get-Process chrome | Stop-Process -Force",
+      "out": "(no output on success)\n# confirm it is gone:\nGet-Process chrome\nGet-Process: Cannot find a process with the name \"chrome\".",
+      "tips": "Match by -Name or -Id. -Force skips the confirmation prompt. No output means it worked.",
+      "cmdlet": "Stop-Process"
+    },
+    {
+      "day": 7,
+      "title": "Files and folders without the GUI",
+      "idea": "Get-ChildItem lists files, Test-Path checks existence, Copy-Item and Remove-Item move and delete, all scriptable and recursive.",
+      "cmd": "Get-ChildItem C:\\Logs -Recurse -Filter *.log | Measure-Object Length -Sum",
+      "out": "Count    : 142\nSum      : 268435456\nProperty : Length",
+      "tips": "gci is the alias for Get-ChildItem. Always Test-Path before Remove-Item -Recurse so you never delete the wrong tree.",
+      "cmdlet": "Get-ChildItem"
+    },
+    {
+      "day": 8,
+      "title": "Export data to CSV and JSON",
+      "idea": "Turn any command's objects into a report you can open in Excel or send to an API with Export-Csv and ConvertTo-Json.",
+      "cmd": "Get-Service | Export-Csv -Path services.csv -NoTypeInformation",
+      "out": "# services.csv\n\"Name\",\"Status\",\"DisplayName\"\n\"Dnscache\",\"Running\",\"DNS Client\"\n\"Spooler\",\"Stopped\",\"Print Spooler\"",
+      "tips": "Always add -NoTypeInformation or older PowerShell writes a junk header line. Use Import-Csv to read it back as objects.",
+      "cmdlet": "Export-Csv"
+    },
+    {
+      "day": 9,
+      "title": "Run commands on remote servers",
+      "idea": "Invoke-Command runs a script block on one or many servers at once over PowerShell remoting, so you stop RDP-ing into each box.",
+      "cmd": "Invoke-Command -ComputerName Web01,Web02 -ScriptBlock { Get-Service W32Time }",
+      "out": "Status   Name     PSComputerName\n------   ----     --------------\nRunning  W32Time  Web01\nStopped  W32Time  Web02",
+      "tips": "Enable it once with Enable-PSRemoting. The PSComputerName column tells you which server each result came from.",
+      "cmdlet": "Invoke-Command"
+    },
+    {
+      "day": 10,
+      "title": "Read the event log fast",
+      "idea": "Get-WinEvent pulls exactly the errors you care about with a filter hashtable, far faster than clicking through Event Viewer.",
+      "cmd": "Get-WinEvent -FilterHashtable @{ LogName='System'; Level=2 } -MaxEvents 5",
+      "out": "TimeCreated           Id  LevelDisplayName  Message\n-----------           --  ----------------  -------\n12/29 08:14:02        7001 Error            The X service depends on...\n12/29 07:58:11        41   Error            The system rebooted without...",
+      "tips": "Level 2 is Error, 3 is Warning. FilterHashtable filters on the server side, so it stays fast on huge logs.",
+      "cmdlet": "Get-WinEvent"
+    },
+    {
+      "day": 11,
+      "title": "Automate with scheduled tasks",
+      "idea": "Register a script to run on a schedule straight from PowerShell with Get-ScheduledTask and Register-ScheduledTask, no GUI wizard.",
+      "cmd": "Get-ScheduledTask | Where-Object State -eq 'Running'",
+      "out": "TaskPath            TaskName            State\n--------            --------            -----\n\\                   BackupNightly       Running\n\\Microsoft\\Windows\\ SilentCleanup       Running",
+      "tips": "Build the action, trigger, and principal, then Register-ScheduledTask ties them together. Test the script by hand first.",
+      "cmdlet": "Register-ScheduledTask"
+    },
+    {
+      "day": 12,
+      "title": "Variables and loops",
+      "idea": "Store results in a variable and loop over them with foreach to repeat an action across many items, the start of real scripting.",
+      "cmd": "$svcs = Get-Service Dnscache, Spooler\nforeach ($s in $svcs) { Restart-Service $s.Name }",
+      "out": "# each service restarts in turn\n# $svcs holds objects, so $s.Name, $s.Status all work",
+      "tips": "A variable starts with $. foreach walks a collection; the pipeline's ForEach-Object does the same thing inline.",
+      "cmdlet": "foreach"
+    },
+    {
+      "day": 13,
+      "title": "Handle errors cleanly",
+      "idea": "Wrap risky code in try/catch and set -ErrorAction Stop so one failure does not silently break your whole script.",
+      "cmd": "try { Get-Service BadName -ErrorAction Stop }\ncatch { Write-Warning \"Not found: $($_.Exception.Message)\" }",
+      "out": "WARNING: Not found: Cannot find any service with service name 'BadName'.",
+      "tips": "Non-terminating errors ignore catch until you add -ErrorAction Stop. $_ holds the current error inside catch.",
+      "cmdlet": "try/catch"
+    },
+    {
+      "day": 14,
+      "title": "Write reusable functions",
+      "idea": "Bundle a task into a function with named parameters so you type one word instead of a long one-liner every time.",
+      "cmd": "function Get-FreeGB {\n  param([string]$Drive = 'C')\n  (Get-PSDrive $Drive).Free / 1GB\n}\nGet-FreeGB D",
+      "out": "148.27",
+      "tips": "param() defines inputs with defaults. Use an approved Verb-Noun name so your function feels native.",
+      "cmdlet": "function"
+    },
+    {
+      "day": 15,
+      "title": "Modules, profile, and next steps",
+      "idea": "Pull in extra commands with Install-Module, and make your shortcuts load every session by saving them in your PowerShell profile. That is the whole toolkit.",
+      "cmd": "Install-Module PSWindowsUpdate -Scope CurrentUser\nnotepad $PROFILE",
+      "out": "# $PROFILE is a script that runs at every launch\n# put your functions and aliases there",
+      "tips": "Check your version first with $PSVersionTable. CurrentUser scope needs no admin rights. The profile is where a real admin lives.",
+      "cmdlet": "Install-Module"
+    }
+  ]
+}
