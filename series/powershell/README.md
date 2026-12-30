@@ -27,3 +27,4 @@ CTA) + the cover prepended as a 1.2s clip, audio delayed 1200ms.
 
 ## Parts
 - part-01.md — Day 1: Find any command (Verb-Noun, Get-Command, Get-Help)
+- part-02.md — Day 2: The pipeline passes objects (Select-Object, Get-Member)
