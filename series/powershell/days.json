@@ -3,7 +3,7 @@
   "voice": "am_michael",
   "speed": 0.97,
   "note": "Course content + progress for the daily PowerShell reel task. Reconstructed 2026-12-29 after a workspace reset wiped the original /home/claude/pscourse/days.json (this was the series' first scheduled run, so progress_next_day was 1). A durable copy lives in the repo at series/powershell/days.json.",
-  "progress_next_day": 5,
+  "progress_next_day": 6,
   "days": [
     {
       "day": 1,
